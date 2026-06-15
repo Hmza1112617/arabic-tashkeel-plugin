@@ -1,0 +1,78 @@
+# @DRR_R2
+from typing import Any, List # @DRR_R2
+# @DRR_R2
+from base_plugin import BasePlugin, HookResult, HookStrategy # @DRR_R2
+# @DRR_R2
+__id__ = "drr_r2_tashkeel" # @DRR_R2
+__name__ = "تشكيل الحروف" # @DRR_R2
+__description__ = "تشكيل كلمات مثل السلام عليكم تصبح اَلْسلامَ عَلْيكمَ" # @DRR_R2
+__author__ = "@DRR_R2" # @DRR_R2
+__version__ = "1.0" # @DRR_R2
+__icon__ = "exteraPlugins/1" # @DRR_R2
+# @DRR_R2
+class DRR_R2_CLASS(BasePlugin): # @DRR_R2
+    # @DRR_R2
+    def on_plugin_load(self): # @DRR_R2
+        # @DRR_R2
+        self.add_on_send_message_hook() # @DRR_R2
+        # @DRR_R2
+        self.log("TASHKEEL LOADED BY @DRR_R2") # @DRR_R2
+    # @DRR_R2
+    def DRR_R2_LOGIC(self, DRR_R2_IN: str) -> str: # @DRR_R2
+        # @DRR_R2
+        DR_VOWELS = {'َ', 'ُ', 'ِ', 'ّ', 'ً', 'ٌ', 'ٍ', 'ْ'} # @DRR_R2
+        # @DRR_R2
+        if any(v in DRR_R2_IN for v in DR_VOWELS): return DRR_R2_IN # @DRR_R2
+        # @DRR_R2
+        DR_RES = "" # @DRR_R2
+        # @DRR_R2
+        DR_WORDS = DRR_R2_IN.split() # @DRR_R2
+        # @DRR_R2
+        DR_PROCESSED = [] # @DRR_R2
+        # @DRR_R2
+        for DR_W in DR_WORDS: # @DRR_R2
+            # @DRR_R2
+            if not all('\u0621' <= c <= '\u064A' for c in DR_W): # @DRR_R2
+                DR_PROCESSED.append(DR_W); continue # @DRR_R2
+            # @DRR_R2
+            DR_NEW_W = "" # @DRR_R2
+            # @DRR_R2
+            for DR_IDX, DR_CH in enumerate(DR_W): # @DRR_R2
+                # @DRR_R2
+                DR_NEW_W += DR_CH # @DRR_R2
+                # @DRR_R2
+                if DR_IDX == 0: # @DRR_R2
+                    DR_NEW_W += "َ" # @DRR_R2
+                # @DRR_R2
+                elif DR_IDX == len(DR_W) - 1: # @DRR_R2
+                    DR_NEW_W += "َ" # @DRR_R2
+                # @DRR_R2
+                elif len(DR_W) > 3 and DR_IDX == 1: # @DR_R2
+                    DR_NEW_W += "ْ" # @DRR_R2
+            # @DRR_R2
+            DR_PROCESSED.append(DR_NEW_W) # @DRR_R2
+        # @DRR_R2
+        return " ".join(DR_PROCESSED) # @DRR_R2
+    # @DRR_R2
+    def on_send_message_hook(self, account: int, params: Any) -> HookResult: # @DRR_R2
+        # @DRR_R2
+        if not hasattr(params, "message") or not isinstance(params.message, str): # @DRR_R2
+            # @DRR_R2
+            return HookResult(strategy=HookStrategy.DEFAULT) # @DRR_R2
+        # @DRR_R2
+        DR_RAW = params.message # @DRR_R2
+        # @DRR_R2
+        if not DR_RAW.strip(): # @DRR_R2
+            # @DRR_R2
+            return HookResult(strategy=HookStrategy.DEFAULT) # @DRR_R2
+        # @DRR_R2
+        DR_FINAL = self.DRR_R2_LOGIC(DR_RAW) # @DRR_R2
+        # @DRR_R2
+        if DR_FINAL != DR_RAW: # @DRR_R2
+            # @DRR_R2
+            params.message = DR_FINAL # @DRR_R2
+            # @DRR_R2
+            return HookResult(strategy=HookStrategy.MODIFY, params=params) # @DRR_R2
+        # @DRR_R2
+        return HookResult(strategy=HookStrategy.DEFAULT) # @DRR_R2
+# @DRR_R2
